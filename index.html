@@ -1,1450 +1,835 @@
 <!DOCTYPE html>
 <html lang="en">
-
-<style>
-  .blog-banner-box {
-    position: relative;
-    width: 100%;
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  
-  .blog-banner-box::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background-image: url('./assets/images/FALCON_task.png');
-    background-size: cover;
-    background-position: center;
-    filter: blur(20px);
-    opacity: 0.3;
-    z-index: 0;
-  }
-  
-  .blog-banner-box img {
-    width: 100%;
-    height: auto;
-    object-fit: contain;
-    position: relative;
-    z-index: 1;
-    padding: 15px 0; /* Espacio superior e inferior opcional */
-  }
-  </style>
-
-
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>vCard - Personal Portfolio</title>
+  <title>Carlos Plou — Computer Vision &amp; Multimodal AI Researcher</title>
+  <meta name="description" content="Carlos Plou — Student Researcher at Google DeepMind and Ph.D. Candidate in Computer Vision and Deep Learning at the University of Zaragoza (RoPeRT).">
+  <meta property="og:title" content="Carlos Plou — Computer Vision &amp; Multimodal AI Researcher">
+  <meta property="og:description" content="Student Researcher at Google DeepMind &amp; Ph.D. Candidate at University of Zaragoza. Multimodal agents, VLMs, and long-video understanding.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://cplou99.github.io/web/">
+  <meta property="og:image" content="./assets/images/opt/avatar.webp">
 
-  <!--
-    - favicon
-  -->
-  <link rel="shortcut icon" href="./assets/images/logo.ico" type="image/x-icon">
-
-  <!--
-    - custom css link
-  -->
-  <link rel="stylesheet" href="./assets/css/style.css">
-
-  <!--
-    - google font link
-  -->
+  <link rel="icon" href="./assets/images/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-</head>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/style.css?v=4">
 
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
 <body>
 
-  <!--
-    - #MAIN
-  -->
+  <!-- Mobile Top Navigation Bar -->
+  <header class="mobile-header">
+    <a href="./index.html" class="mobile-brand"><strong>Carlos</strong> Plou</a>
+    <nav class="mobile-nav" aria-label="Primary pages">
+      <a href="./index.html" class="active" aria-current="page">Home</a>
+      <a href="./resume.html">Resume</a>
+      <a href="./teaching.html">Teaching</a>
+    </nav>
+    <button type="button" class="theme-toggle icon-only" data-theme-toggle aria-label="Toggle dark mode" title="Toggle theme">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+    </button>
+  </header>
 
-  <main>
+  <div class="page-shell">
 
-    <!--
-      - #SIDEBAR
-    -->
+    <!-- Sticky Left Sidebar -->
+    <aside class="sidebar" aria-label="Profile sidebar">
+      <div class="sidebar-sticky">
 
-    <aside class="sidebar" data-sidebar>
-
-      <div class="sidebar-info">
-
-        <figure class="avatar-box">
-          <img src="./assets/images/mefocus.jpg" alt="Carlos Plou" width="100">
+        <figure class="avatar-frame">
+          <img src="./assets/images/opt/avatar.webp" alt="Portrait of Carlos Plou" width="240" height="232" fetchpriority="high">
         </figure>
 
-        <div class="info-content">
-          <h1 class="name" title="Carlos Plou">Carlos Plou</h1>
+        <div class="sidebar-identity">
+          <p class="sidebar-name">Carlos Plou</p>
+          <p class="sidebar-role">Ph.D. Candidate in Computer Vision &amp; DL</p>
+          <p class="sidebar-gdm">Student Researcher &middot; Google DeepMind</p>
+          <p class="sidebar-affil">RoPeRT Group &middot; University of Zaragoza</p>
         </div>
 
-        <button class="info_more-btn" data-sidebar-btn>
-          <span>Show Contacts</span>
-
-          <ion-icon name="chevron-down"></ion-icon>
-        </button>
-
-      </div>
-
-      <div class="sidebar-info_more">
-
-        <div class="separator"></div>
-
-        <ul class="contacts-list">
-
-          <li class="contact-item">
-
-            <div class="icon-box">
-              <ion-icon name="mail-outline"></ion-icon>
-            </div>
-
-            <div class="contact-info">
-              <p class="contact-title">Email</p>
-
-              <a href="mailto:c.plou@unizar.es" class="contact-link">c.plou@unizar.es</a>
-            </div>
-
+        <ul class="social-row" aria-label="Social and academic profiles">
+          <li>
+            <a href="https://github.com/cplou99" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.18-.02-2.14-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a10.95 10.95 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.41.35.78 1.05.78 2.12 0 1.53-.01 2.77-.01 3.15 0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+            </a>
           </li>
-
+          <li>
+            <a href="https://scholar.google.com/citations?user=8abuyVgAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar" title="Google Scholar">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 24a7 7 0 1 1 0-14 7 7 0 0 1 0 14zm0-24L0 9.5l4.838 3.94A8 8 0 0 1 12 9a8 8 0 0 1 7.162 4.44L24 9.5z"/></svg>
+            </a>
           </li>
-
-          <li class="contact-item">
-
-            <div class="icon-box">
-              <ion-icon name="calendar-outline"></ion-icon>
-            </div>
-
-            <div class="contact-info">
-              <p class="contact-title">Age</p>
-
-              <time datetime="1999-08-22">26 years old</time>
-            </div>
-
+          <li>
+            <a href="https://www.linkedin.com/in/carlos-plou-b2b9121b5/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.23 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.46c.98 0 1.77-.77 1.77-1.72V1.72C24 .77 23.21 0 22.23 0z"/></svg>
+            </a>
           </li>
-
-          <li class="contact-item">
-
-            <div class="icon-box">
-              <ion-icon name="location-outline"></ion-icon>
-            </div>
-
-            <div class="contact-info">
-              <p class="contact-title">Location</p>
-
-              <address>Zaragoza, Spain</address>
-            </div>
-
-          </li>
-
         </ul>
 
-        <div class="separator"></div>
+        <hr class="sidebar-divider">
 
-        <ul class="social-list">
-
-          <li class="social-item">
-            <a href="#" class="social-link">
-              <a rel="githubpage" href="https://github.com/cplou99">
-              <ion-icon name="logo-github"></ion-icon>
-              </a>
-            </a>
+        <ul class="meta-list">
+          <li class="meta-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            <a href="mailto:c.plou@unizar.es" class="meta-link">c.plou@unizar.es</a>
+            <button type="button" class="copy-email-btn" data-copy-email="c.plou@unizar.es" aria-label="Copy email address" title="Copy email">
+              <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            </button>
           </li>
-
-          <li class="social-item">
-            <a href="#" class="social-link">
-              <a rel="twitterpage" href="https://x.com/cplou99">
-              <ion-icon name="logo-twitter"></ion-icon>
-              </a>
-             </a>
+          <li class="meta-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>Zaragoza, Spain</span>
           </li>
-
-          <li class="social-item">
-            <a href="#" class="social-link">
-              <a rel="linkedinpage" href="https://www.linkedin.com/in/carlos-plou-b2b9121b5/">
-              <ion-icon name="logo-linkedin"></ion-icon>
-              </a>
-            </a>
+          <li class="meta-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>
+            <a href="https://ropert.i3a.es/" target="_blank" rel="noopener noreferrer" class="meta-link">RoPeRT Group &middot; I3A</a>
           </li>
-
-          <li class="social-item">
-            <a href="#" class="social-link">
-              <a rel="scholarpage" href="https://scholar.google.com/citations?user=8abuyVgAAAAJ&hl=es">
-              <ion-icon name="logo-google"></ion-icon>
-              </a>
-            </a>
-          </li>
-
         </ul>
 
-      </div>
+        <hr class="sidebar-divider">
 
+        <nav class="sidebar-nav" aria-label="Home sections">
+          <a href="#about" class="nav-link active" data-section-link="about">About &amp; News</a>
+          <a href="#publications" class="nav-link" data-section-link="publications">Publications</a>
+          <a href="#software" class="nav-link" data-section-link="software">Open Source</a>
+        </nav>
+
+        <hr class="sidebar-divider">
+
+        <nav class="sidebar-nav" aria-label="Site tabs">
+          <a href="./resume.html" class="nav-link nav-page-link">Resume &rarr;</a>
+          <a href="./teaching.html" class="nav-link nav-page-link">Teaching &amp; Alumni &rarr;</a>
+        </nav>
+
+        <div class="sidebar-footer-controls">
+          <button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle color theme">
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+            <span class="theme-label-dark">Dark mode</span>
+            <span class="theme-label-light">Light mode</span>
+          </button>
+        </div>
+
+      </div>
     </aside>
 
+    <!-- Main Scrollable Content Column -->
+    <main class="main-content">
 
-
-
-
-    <!--
-      - #main-content
-    -->
-
-    <div class="main-content">
-
-      <!--
-        - #NAVBAR
-      -->
-
-      <nav class="navbar">
-
-        <ul class="navbar-list">
-
-          <li class="navbar-item">
-            <button class="navbar-link  active" data-nav-link>About</button>
-          </li>
-
-          <li class="navbar-item">
-            <button class="navbar-link" data-nav-link>Resume</button>
-          </li>
-
-          <li class="navbar-item">
-            <button class="navbar-link" data-nav-link>Publications</button>
-          </li>
-
-          <li class="navbar-item">
-            <button class="navbar-link" data-nav-link>Teaching</button>
-          </li>
-
-          <li class="navbar-item">
-            <button class="navbar-link" data-nav-link>Contact</button>
-          </li>
-
-        </ul>
-
+      <!-- Top Tab Switcher -->
+      <nav class="top-tabs" aria-label="Main tabs">
+        <a href="./index.html" class="top-tab active" aria-current="page">Home</a>
+        <a href="./resume.html" class="top-tab">Resume</a>
+        <a href="./teaching.html" class="top-tab">Teaching</a>
       </nav>
 
+      <!-- ABOUT / HERO + NEWS -->
+      <section id="about" class="section hero-section" data-section>
+        <h1 class="hero-title"><strong>Carlos</strong> Plou</h1>
 
-
-
-
-      <!--
-        - #ABOUT
-      -->
-
-      <article class="about  active" data-page="about">
-
-        <header>
-          <h2 class="h2 article-title">About me</h2>
-        </header>
-
-        <section class="about-text">
+        <div class="bio-copy">
           <p>
-            I am a Ph.D. student specializing in Computer Vision and Deep Learning at the RoPeRT research group, University of Zaragoza, Spain.
-            During my studies, I have been a visiting researcher for one year at <strong>Google DeepMind (Mountain View, USA)</strong> and for two months at the UCSD (San Diego, USA).
-            My academic journey began with a B.Sc. in Mathematics, followed by an M.Sc. in Robotics, Graphics, and Computer Vision, both of which I completed with honors.
+            Mathematician turned computer vision and deep learning researcher. Over 2025 and 2026, I have spent nearly a year working as a
+            <strong>Student Researcher at <a href="https://deepmind.google/" target="_blank" rel="noopener noreferrer">Google DeepMind</a></strong>
+            in the <strong>Video &amp; Image Understanding Group</strong> &mdash; across two research stays in Mountain View, CA and a remote collaboration &mdash;
+            working on <strong>multiagent systems for Gemini self-improvement, spatial intelligence, and 4D code generation</strong>.
           </p>
-        </section>
-
-
-        <!--
-          - service
-        -->
-        <header>
-          <h3 class="h3 article-subtitle">Ph.D. Student in Computer Vision and Deep Learning</h3>
-        </header>
-
-        <section class="service">
-
-          <section class="about-text">
-            <p>
-              I am a Ph.D. candidate in Computer Vision and Deep Learning. My current research is centered on building multimodal agents for a variety of computer vision tasks. 
-              This work leverages video/image understanding, including action recognition, video question answering, and model self-improvement. 
-              Previously, I explored the application of Bayesian deep learning and the transfer of state-of-the-art models to robotics.
-            </p>
-          </section>
-
-          <h4 class="h4 article-title">Main topics of interest</h4>
-
-          <ul class="service-list">
-          <li class="service-item">
-
-              <div class="service-icon-box">
-                <img src="./assets/images/VLM2.png" alt="camera icon" width="70">
-              </div>
-
-              <div class="service-content-box">
-                <h4 class="h4 service-item-title">Multimodal Agents</h4>
-
-                <p class="service-item-text">
-                  Can agents improve current LLMs performance on challenging vision tasks?
-                </p>
-              </div>
-
-            </li>
-
-
-            <li class="service-item">
-
-              <div class="service-icon-box">
-                <img src="./assets/images/temporal_grounding.png
-                " alt="design icon" width="70">
-              </div>
-
-              <div class="service-content-box">
-                <h4 class="h4 service-item-title">Video Understanding</h4>
-
-                <p class="service-item-text">
-                    Video Question Answering, Temporal Grounding and Action Recognition.
-                </p>
-              </div>
-
-            </li>
-
-          </ul>
-
-          <section class="about-text">
-            <p>
-
-        </section>
-
-          <h4 class="h4 article-title">Other topics of interest</h4>
-
-          <ul class="service-list">
-            <li class="service-item">
-
-              <div class="service-icon-box">
-                <img src="./assets/images/BDL.png
-                " alt="design icon" width="70">
-              </div>
-
-              <div class="service-content-box">
-                <h4 class="h4 service-item-title">Bayesian Deep Learning</h4>
-
-                <p class="service-item-text">
-                  Can BDL techniques increase the performance and calibration of current DL models?
-                </p>
-              </div>
-
-            </li>
-
-            <li class="service-item">
-
-              <div class="service-icon-box">
-                <img src="./assets/images/MRGCV2.png" alt="Web development icon" width="70">
-              </div>
-
-              <div class="service-content-box">
-                <h4 class="h4 service-item-title">Robotics</h4>
-
-                <p class="service-item-text">
-                    How can we leverage sota deep learning models for robotics?
-                </p>
-              </div>
-
-            </li>
-
-            <li class="service-item">
-
-              <div class="service-icon-box">
-                <img src="./assets/images/icon-photo.svg" alt="mobile app icon" width="70">
-              </div>
-
-              <div class="service-content-box">
-                <h4 class="h4 service-item-title">Event cameras</h4>
-
-                <p class="service-item-text">
-                  Are event cameras particularly well-suited for low-light scenarios?
-                </p>
-              </div>
-
-            </li>
-
-            <li class="service-item">
-
-              <div class="service-icon-box">
-                <img src="./assets/images/genmodels.png" alt="camera icon" width="70">
-              </div>
-
-              <div class="service-content-box">
-                <h4 class="h4 service-item-title">Generative models</h4>
-
-                <p class="service-item-text">
-                  Can we leverage generative models to drone shows?
-                </p>
-              </div>
-
-            </li>
-
-          </ul>
-
-        </section>
-
-
-        <!--
-          - testimonials
-        -->
-
-
-      </article>
-
-
-
-
-
-      <!--
-        - #RESUME
-      -->
-
-      <article class="resume" data-page="resume">
-
-        <header>
-          <h2 class="h2 article-title">Resume</h2>
-        </header>
-
-        <section class="timeline">
-
-          <div class="title-wrapper">
-            <div class="icon-box">
-              <ion-icon name="book-outline"></ion-icon>
-            </div>
-
-            <h3 class="h3">Education</h3>
-          </div>
-
-          <ol class="timeline-list">
-
-            <li class="timeline-item">
-
-              <h4 class="h4 timeline-item-title">Ph.D. Student in Computer Vision and Deep Learning</h4>
-
-              <span>2023 — Present</span>
-
-              <p class="timeline-text">
-                 Ph.D. student at the RoPeRT research group, University of Zaragoza, Spain. Supervised by Ana C. Murillo
-                and Rubén Martínez-Cantín.
-              </p>
-
-            </li>
-
-            <li class="timeline-item">
-
-              <h4 class="h4 timeline-item-title">M.Sc. in Robotics, Graphics and Computer Vision</h4>
-
-              <span>2021 — 2022</span>
-
-              <p class="timeline-text">
-                <u> Grade: 9.5/10</u>: Honours distinction in 56% of the courses, including Master's Thesis, Computer Vision, SLAM, Machine Learning or Applications of Deep Learning.
-              </p>
-
-            </li>
-
-            <li class="timeline-item">
-
-              <h4 class="h4 timeline-item-title">B.Sc. in Mathematics</h4>
-
-              <span>2017 — 2021</span>
-
-              <p class="timeline-text">
-               <u> Grade: 9.1/10</u>: Honours distinction in 38% of the courses, including Bachelor’s Thesis, Graph Theory and Combinatorics, Operations Research or Regression Techniques.
-              </p>
-
-            </li>
-
-          </ol>
-
-        </section>
-
-        <section class="timeline">
-
-          <div class="title-wrapper">
-            <div class="icon-box">
-              <ion-icon name="book-outline"></ion-icon>
-            </div>
-
-            <h3 class="h3">Experience</h3>
-          </div>
-
-          <ol class="timeline-list">
-
-            <li class="timeline-item">
-
-              <h4 class="h4 timeline-item-title">Ph.D. student at the RoPeRT research group. University of Zaragoza, Spain.</h4>
-
-              <span>Jan. 2023 — Present</span>
-
-              <p class="timeline-text">
-                Video understanding and multimodal agents for tasks such as action recognition, temporal grounding and video question answering.
-
-            </li>
-            
-
-            <li class="timeline-item">
-
-              <h4 class="h4 timeline-item-title"><strong>Student Researcher, Google DeepMind. Mountain View, USA</strong>.</h4>
-
-              <span>March 2026 — July 2026</span>
-
-              <p class="timeline-text">
-                Multimodal agents for Gemini self-improvement. Member of the Video and Image Understanding Group.
-              </p>
-
-            </li>
-
-            <li class="timeline-item">
-
-              <h4 class="h4 timeline-item-title"><strong>Student Researcher, Google DeepMind. Mountain View, USA</strong>.</h4>
-
-              <span>July 2025 — November 2025</span>
-
-              <p class="timeline-text">
-                Multimodal agents for Gemini self-improvement. Member of the Video and Image Understanding Group.
-              </p>
-
-            </li>
-
-            <li class="timeline-item">
-
-              <h4 class="h4 timeline-item-title">Ph.D. Research Visit at UCSD. San Diego, USA.</h4>
-
-              <span>April 2025 — June 2025</span>
-
-              <p class="timeline-text">
-                LLM agents for coding. Mentored by Prof. Manmohan Chandraker.
-              </p>
-
-            </li>
-
-
-            <li class="timeline-item">
-
-              <h4 class="h4 timeline-item-title">Junior researcher at the RoPeRT research group. University of Zaragoza, Spain.</h4>
-
-              <span>Sep.2022 — Dec.2022</span>
-
-              <p class="timeline-text">
-                Analysis of the primary Bayesian deep learning techniques and usage in
-                the context of active exploration in reinforcement learning for robotic manipulation.
-              </p>
-
-            </li>
-
-            <li class="timeline-item">
-
-              <h4 class="h4 timeline-item-title">Internship at Bitbrain Technologies. Zaragoza, Spain.</h4>
-
-              <span>Feb.2022 — Jun.2022</span>
-
-              <p class="timeline-text">
-                EEG decoding from brain-computer interfaces
-                in order to classify motor activities such as different types of object grasping.
-              </p>
-
-            </li>
-
-            <li class="timeline-item">
-
-              <h4 class="h4 timeline-item-title">Junior Researcher at the Stochastic Models Group, University of Zaragoza, Spain.</h4>
-
-              <span>Sep.2020 — Jun.2021</span>
-
-              <p class="timeline-text">
-                Data analysis for studying the evolution of COVID-19 in Aragón, Spain by way of survival analysis
-                models and clustering algorithms.
-              </p>
-
-            </li>
-
-          </ol>
-
-        </section>
-
-        <h4 class="h4 service-title">Awards</h4>
-          <ul class="service-list">
-            <li class="service-item">
-
-              <div class="service-icon-box">
-                <img src="./assets/images/Ego4D.png
-                " alt="design icon" width="70">
-              </div>
-
-              <div class="service-content-box">
-                <h4 class="h4 service-item-title">Step Grounding Ego4D Challenge Winner</h4>
-                <time datetime="2024-06-17">June, 2024</time>
-                <p class="service-item-text">
-                  Winner of the Step Grounding Challenge organized by EgoVis Workshop at CVPR 2024.
-                </p>
-              </div>
-            </li>
-
-             <li class="service-item">
-
-              <div class="service-icon-box">
-                <img src="./assets/images/ElevatorPitch.png" alt="camera icon" width="70">
-              </div>
-
-              <div class="service-content-box">
-                <h4 class="h4 service-item-title">Second Place at Elevator Pitch Contest Unizar</h4>
-                <time datetime="2021-11-10">November, 2023</time>
-                <p class="service-item-text">
-                  Second Place in the Elevator Pitch Contest at the VIII Triple Helix Meeting with Unizar.
-                </p>
-              </div>
-
-            </li>
-
-            <li class="service-item">
-
-              <div class="service-icon-box">
-                <img src="./assets/images/MRGCV2.png" alt="camera icon" width="70">
-              </div>
-
-              <div class="service-content-box">
-                <h4 class="h4 service-item-title">Extraordinary Award in M.Sc.</h4>
-                <time datetime="2021-11-10">June, 2023</time>
-                <p class="service-item-text">
-                  Award for the best academic record in the Robotics, Graphics and Computer Vision M.Sc.
-                </p>
-              </div>
-
-            </li>
-
-            <li class="service-item">
-
-              <div class="service-icon-box">
-                <img src="./assets/images/Maths.png" alt="camera icon" width="70">
-              </div>
-
-              <div class="service-content-box">
-                <h4 class="h4 service-item-title">García Galdeano Award in Mathematics B.Sc.</h4>
-                <time datetime="2021-11-10">July, 2021</time>
-                <p class="service-item-text">
-                  García Galdeano Award for achieving the second-best academic record in the Mathematics B.Sc.
-                </p>
-              </div>
-
-            </li>
-
-          </ul>
-
-
-
-        <h4 class="h4 service-title">Grants</h4>
-          <ul class="service-list">
-            <li class="service-item">
-
-              <div class="service-icon-box">
-                <img src="./assets/images/Grant.png
-                " alt="design icon" width="70">
-              </div>
-
-              <div class="service-content-box">
-                <h4 class="h4 service-item-title">Predoctoral Researcher Grant</h4>
-                <time datetime="2024-06-17">December, 2022</time>
-                <p class="service-item-text">
-                  Granted by the Government of Aragón and Spain to support predoctoral researchers in their Ph.D. studies.
-                </p>
-              </div>
-            </li>
-
-             <li class="service-item">
-
-              <div class="service-icon-box">
-                <img src="./assets/images/Grant.png" alt="camera icon" width="70">
-              </div>
-
-              <div class="service-content-box">
-                <h4 class="h4 service-item-title">Scholarship Grant at the University</h4>
-                <time datetime="2021-11-10">September, 2020</time>
-                <p class="service-item-text">
-                  Scholarship granted by the Spain government to collaborate with a University department.
-                </p>
-              </div>
-
-            </li>
-
-            <li class="service-item">
-
-              <div class="service-icon-box">
-                <img src="./assets/images/Grant.png" alt="camera icon" width="70">
-              </div>
-
-              <div class="service-content-box">
-                <h4 class="h4 service-item-title">Undergraduate Grant to study at the University</h4>
-                <time datetime="2021-11-10">June, 2017</time>
-                <p class="service-item-text">
-                  Grant to study at the University thanks to undergraduate studies finished with the highest honours.
-                </p>
-              </div>
-
-            </li>
-
-
-          </ul>
-
-
-
-        <!--
-          - testimonials modal
-        -->
-
-        <div class="modal-container" data-modal-container>
-
-          <div class="overlay" data-overlay></div>
-
-          <section class="testimonials-modal">
-
-            <button class="modal-close-btn" data-modal-close-btn>
-              <ion-icon name="close-outline"></ion-icon>
-            </button>
-
-            <div class="modal-img-wrapper">
-              <figure class="modal-avatar-box">
-                <img src="./assets/images/avatar-1.png" alt="Daniel lewis" width="80" data-modal-img>
-              </figure>
-
-            </div>
-
-            <div class="modal-content">
-
-              <h4 class="h3 modal-title" data-modal-title>Daniel lewis</h4>
-              <div data-modal-text>
-                <p>
-                  sdvf
-                </p>
-              </div>
-
-            </div>
-
-          </section>
-
+          <p>
+            I am completing my Ph.D. at the
+            <a href="https://ropert.i3a.es/" target="_blank" rel="noopener noreferrer">RoPeRT research group</a>
+            (<a href="https://www.unizar.es/" target="_blank" rel="noopener noreferrer">University of Zaragoza</a>), supervised by
+            <a href="https://sites.google.com/unizar.es/anac" target="_blank" rel="noopener noreferrer">Ana C. Murillo</a> and
+            <a href="https://webdiis.unizar.es/~rmcantin/" target="_blank" rel="noopener noreferrer">Rub&eacute;n Mart&iacute;nez-Cant&iacute;n</a>.
+            My academic research focuses on <strong>multimodal agents</strong>, <strong>vision-language models (VLMs)</strong>, and <strong>long-video understanding</strong>,
+            building on earlier work in Bayesian deep learning, event cameras, and generative models for robotics.
+          </p>
         </div>
 
+        <div class="interests-strip" aria-label="Research interests">
+          <span class="interest-chip primary">Multimodal Agents</span>
+          <span class="interest-chip primary">VLMs</span>
+          <span class="interest-chip primary">Video Understanding</span>
+          <span class="interest-chip">3D Perception</span>
+          <span class="interest-chip">Event Cameras</span>
+          <span class="interest-chip">Autonomous Systems</span>
+        </div>
 
-        <!--
-          - clients
-        -->
+        <!-- NEWS (2026 milestones) -->
+        <div id="news" class="news-block">
+          <div class="section-header">
+            <h2 class="section-title">News</h2>
+          </div>
 
-
-
-
-        <section class="skill">
-
-          <h3 class="h3 skills-title">Languages</h3>
-
-          <ul class="skills-list content-card">
-
-            <li class="skills-item">
-
-              <div class="title-wrapper">
-                <h5 class="h5">Spanish (Mother tongue)</h5>
-                <data value="100">100%</data>
-              </div>
-
-              <div class="skill-progress-bg">
-                <div class="skill-progress-fill" style="width: 100%;"></div>
-              </div>
-
-            </li>
-
-            <li class="skills-item">
-
-              <div class="title-wrapper">
-                <h5 class="h5">English</h5>
-                <data value="80">80%</data>
-              </div>
-
-              <div class="skill-progress-bg">
-                <div class="skill-progress-fill" style="width: 80%;"></div>
-              </div>
-
-            </li>
-
-            <li class="skills-item">
-
-              <div class="title-wrapper">
-                <h5 class="h5">French</h5>
-                <data value="50">50%</data>
-              </div>
-
-              <div class="skill-progress-bg">
-                <div class="skill-progress-fill" style="width: 50%;"></div>
-              </div>
-
-            </li>
-
-
-          </ul>
-
-        </section>
-
-         <section class="skill">
-
-          <h3 class="h3 skills-title">Programming Languages</h3>
-
-          <ul class="skills-list content-card">
-
-            <li class="skills-item">
-
-              <div class="title-wrapper">
-                <h5 class="h5">Python</h5>
-                <data value="90">90%</data>
-              </div>
-
-              <div class="skill-progress-bg">
-                <div class="skill-progress-fill" style="width: 90%;"></div>
-              </div>
-
-            </li>
-
-            <li class="skills-item">
-
-              <div class="title-wrapper">
-                <h5 class="h5">R</h5>
-                <data value="50">50%</data>
-              </div>
-
-              <div class="skill-progress-bg">
-                <div class="skill-progress-fill" style="width: 50%;"></div>
-              </div>
-
-            </li>
-
-            <li class="skills-item">
-
-              <div class="title-wrapper">
-                <h5 class="h5">C/C++</h5>
-                <data value="50">50%</data>
-              </div>
-
-              <div class="skill-progress-bg">
-                <div class="skill-progress-fill" style="width: 50%;"></div>
-              </div>
-
-            </li>
-
-            <li class="skills-item">
-
-              <div class="title-wrapper">
-                <h5 class="h5">SQL</h5>
-                <data value="30">30%</data>
-              </div>
-
-              <div class="skill-progress-bg">
-                <div class="skill-progress-fill" style="width: 30%;"></div>
-              </div>
-
-            </li>
-
-          </ul>
-
-        </section>
-
-      </article>
-
-
-
-
-
-      <!--
-        - #PUBLICATIONS
-      -->
-
-      <article class="portfolio" data-page="publications">
-
-        <header>
-          <h2 class="h2 article-title">Publications</h2>
-        </header>
-
-        <section class="projects">
-
-          <ul class="filter-list">
-
-            <li class="filter-item">
-              <button class="active" data-filter-btn>All</button>
-            </li>
-
-
-          </ul>
-
-          <div class="filter-select-box">
-
-            <button class="filter-select" data-select>
-
-              <div class="select-value" data-selecct-value>Select category</div>
-
-              <div class="select-icon">
-                <ion-icon name="chevron-down"></ion-icon>
-              </div>
-
-            </button>
-
-            <ul class="select-list">
-
-              <li class="select-item">
-                <button data-select-item>All</button>
+          <div class="news-card">
+            <ul class="news-list">
+              <li class="news-item">
+                <time class="news-date" datetime="2026-12">Dec 2026</time>
+                <div class="news-text">
+                  Working remotely for 4 weeks with <strong>Google DeepMind</strong> (Video &amp; Image Understanding Group) on 4D code generation.
+                </div>
               </li>
-
-
+              <li class="news-item">
+                <time class="news-date" datetime="2026-08">Aug 2026</time>
+                <div class="news-text">
+                  Back at the <strong>University of Zaragoza</strong> (<a href="https://ropert.i3a.es/" target="_blank" rel="noopener noreferrer">RoPeRT Group</a>) continuing my Ph.D. research after my stay in Mountain View.
+                </div>
+              </li>
+              <li class="news-item">
+                <time class="news-date" datetime="2026-03">Mar 2026</time>
+                <div class="news-text">
+                  Returned to <strong>Google DeepMind</strong> (Mountain View, CA) for a 20-week stay as a Student Researcher in the Video &amp; Image Understanding Group.
+                </div>
+              </li>
+              <li class="news-item">
+                <time class="news-date" datetime="2026-03">Mar 2026</time>
+                <div class="news-text">
+                  Attended <strong>WACV 2026</strong> to present both of our accepted works:
+                  <a href="https://cplou99.github.io/FALCONEye/" target="_blank" rel="noopener noreferrer"><em>FALCONEye</em></a> (Algorithms track) and
+                  <a href="https://openaccess.thecvf.com/content/WACV2026W/CV4EO/html/Borja_SSeg_Active_Sparse_Point-Label_Augmentation_for_Semantic_Segmentation_WACVW_2026_paper.html" target="_blank" rel="noopener noreferrer"><em>SSeg</em></a> (Workshop on Computer Vision for Earth Observation, CV4EO).
+                </div>
+              </li>
+              <li class="news-item">
+                <time class="news-date" datetime="2026-01">Jan 2026</time>
+                <div class="news-text">
+                  Paper accepted in <strong>CVIU</strong>:
+                  <a href="https://sites.google.com/unizar.es/eventsleep/home" target="_blank" rel="noopener noreferrer"><em>EventSleep2: Sleep activity recognition on complete night sleep recordings with an event camera</em></a>.
+                </div>
+              </li>
+              <li class="news-item">
+                <time class="news-date" datetime="2026-01">Jan 2026</time>
+                <div class="news-text">
+                  Paper accepted in <strong>CVIU</strong>:
+                  <a href="https://cplou99.github.io/BayesianVSLNet/" target="_blank" rel="noopener noreferrer"><em>Temporal Video Segmentation with Natural Language for Robot Learning using Text-Video Cross Attention and Bayesian Order-priors</em></a>.
+                </div>
+              </li>
             </ul>
-
           </div>
-
-
-
-        </section>
-
-        <section class="blog-posts">
-
-          <ul class="blog-posts-list">
-            
-            <li class="blog-post-item">
-              <a href="https://cplou99.github.io/FALCONEye/">
-
-                <figure class="blog-banner-box">
-                  <img src="./assets/images/FALCON_task.png" alt="Best fonts every designer" loading="lazy" style="width:100%; height:75%;">
-                </figure>
-
-                <div class="blog-content">
-
-                  <div class="blog-meta">
-                    <p class="blog-category">WACV 2026</p>
-                    <span class="dot"></span>
-
-                    <time datetime="2022-02-23">Algorithms track</time>
-
-                  </div>
-
-                  <h3 class="h3 blog-item-title">FALCONEye: Finding Answers and Localizing Content in ONE-hour-long videos with multi-modal LLMs</h3>
-
-                  <p class="blog-text">
-                    Carlos Plou, Cesar Borja, Ruben Martinez-Cantin, and Ana C. Murillo.
-                  </p>
-
-                </div>
-
-              </a>
-            </li>
-
-            <li class="blog-post-item">
-              <a href="https://arxiv.org/abs/2510.10163">
-
-                <figure class="blog-banner-box">
-                  <img src="./assets/images/sparseuwseg.png" alt="Best fonts every designer" loading="lazy" style="width:100%; height:75%;">
-                </figure>
-
-                <div class="blog-content">
-
-                  <div class="blog-meta">
-                    <p class="blog-category">WACV 2026</p>
-                    <span class="dot"></span>
-
-                    <time datetime="2022-02-23">EO Workshop</time>
-
-                  </div>
-
-                  <h3 class="h3 blog-item-title">SSeg: Active Sparse Point-Label Augmentation for Semantic Segmentation</h3>
-
-                  <p class="blog-text">
-                    Cesar Borja, Carlos Plou, Ruben Martinez-Cantin, and Ana C. Murillo.
-                  </p>
-
-                </div>
-
-              </a>
-            </li>
-            
-            <li class="blog-post-item">
-              <a href="https://sites.google.com/unizar.es/eventsleep/home">
-
-                <figure class="blog-banner-box">
-                  <img src="./assets/images/eventsleep2.png" alt="Design conferences in 2022" loading="lazy">
-                </figure>
-
-                <div class="blog-content">
-
-                  <div class="blog-meta">
-                    <p class="blog-category">CVIU 2025</p>
-
-                    <span class="dot"></span>
-
-                    <time datetime="2022-02-23"></time>
-
-                  </div>
-
-                  <h3 class="h3 blog-item-title">EventSleep2: sleep activity r ecognition on complete night sleep recordings with an event camera</h3>
-
-                  <p class="blog-text">
-                    Nerea Gallego*, Carlos Plou*, Miguel Marcos, Pablo Urcola, Luis Montesano, Eduardo Montijano, Ruben Martinez-Cantin, and Ana C Murillo.
-                  </p>
-
-                </div>
-
-              </a>
-            </li>
-
-
-            <li class="blog-post-item">
-              <a href="https://cplou99.github.io/BayesianVSLNet/">
-
-                <figure class="blog-banner-box">
-                  <img src="./assets/images/StepGroundingRobot.png" alt="UI interactions of the week" loading="lazy">
-                </figure>
-
-                <div class="blog-content">
-
-                  <div class="blog-meta">
-                    <p class="blog-category">CVIU 2025</p>
-                    <span class="dot"></span>
-
-                    <time datetime="2022-02-23"></time>
-
-                  </div>
-
-                  <h3 class="h3 blog-item-title">Temporal Video Segmentation with Natural Language for Robot Learning using Text-Video Cross Attention and Bayesian Order-priors</h3>
-
-                  <p class="blog-text">
-                    Carlos Plou*, Lorenzo Mur-Labadia*, Jose J. Guerrero, Ruben Martinez-Cantin, and Ana C Murillo.
-                  </p>
-
-                </div>
-
-              </a>
-            </li>
-
-            <li class="blog-post-item">
-              <a href="https://sites.google.com/unizar.es/eventsleep/home">
-
-                <figure class="blog-banner-box">
-                  <img src="./assets/images/eventsleep.jpg" alt="Design conferences in 2022" loading="lazy">
-                </figure>
-
-                <div class="blog-content">
-
-                  <div class="blog-meta">
-                    <p class="blog-category">ECCV 2024</p>
-
-                    <span class="dot"></span>
-
-                    <time datetime="2022-02-23">NeVI Workshop (Oral)</time>
-
-                  </div>
-
-                  <h3 class="h3 blog-item-title">EventSleep: Sleep Activity Recognition with Event Cameras</h3>
-
-                  <p class="blog-text">
-                    Carlos Plou, Nerea Gallego, Alberto Sabater, Eduardo Montijano, Pablo Urcola, Luis Montesano, Ruben Martinez-Cantin, and Ana C Murillo.
-                  </p>
-
-                </div>
-
-              </a>
-            </li>
-
-            <li class="blog-post-item">
-              <a href="https://cplou99.github.io/Gen-Swarms/">
-
-                <figure class="blog-banner-box">
-                  <img src="./assets/images/genswarms.jpg" alt="Best fonts every designer" loading="lazy">
-                </figure>
-
-                <div class="blog-content">
-
-                  <div class="blog-meta">
-                    <p class="blog-category">ECCV 2024</p>
-
-                    <span class="dot"></span>
-
-                    <time datetime="2022-02-23">MAAS Workshop (Oral)</time>
-
-                  </div>
-
-                  <h3 class="h3 blog-item-title">Gen-Swarms: Adapting Deep Generative Models to Swarms of Drones</h3>
-
-                  <p class="blog-text">
-                    Carlos Plou*, Pablo Pueyo*, Ruben Martinez-Cantin, Mac Schwager, Ana C. Murillo, and Eduardo Montijano.
-                  </p>
-
-                </div>
-
-              </a>
-            </li>
-
-
-            <li class="blog-post-item">
-              <a href="https://arxiv.org/abs/2406.09575">
-
-                <figure class="blog-banner-box">
-                  <img src="./assets/images/StepGrounding.png" alt="Design digest #80" loading="lazy">
-                </figure>
-
-                <div class="blog-content">
-
-                  <div class="blog-meta">
-                    <p class="blog-category">CVPR 2024</p>
-
-                    <span class="dot"></span>
-
-                    <time datetime="2022-02-23">EgoVis Workshop (Poster)</time>
-                  </div>
-
-                  <h3 class="h3 blog-item-title">CARLOR@ Ego4D Step Grounding Challenge 🏆: Bayesian temporal-order priors for test time refinement</h3>
-
-                  <p class="blog-text">
-                    Carlos Plou*, Lorenzo Mur-Labadia*, Ruben Martinez-Cantin, and Ana C Murillo.
-                  </p>
-
-                </div>
-
-              </a>
-            </li>
-
-
-             
-
-             <li class="blog-post-item">
-              <a href="">
-
-                <figure class="blog-banner-box">
-                  <img src="./assets/images/RobotNerea.png" alt="UI interactions of the week" loading="lazy">
-                </figure>
-
-                <div class="blog-content">
-
-                  <div class="blog-meta">
-                    <p class="blog-category">ROBOT 2024</p>
-                    <span class="dot"></span>
-
-                    <time datetime="2022-02-23">Oral Presentation</time>
-
-                  </div>
-
-                  <h3 class="h3 blog-item-title">Vision-Based Feedback on Correct Sensor Placement in Medical Studies</h3>
-
-                  <p class="blog-text">
-                    Nerea Gallego, Carlos Plou, Luis Montesano, Ana C Murillo, and Eduardo Montijano.
-                  </p>
-
-                </div>
-
-              </a>
-            </li>
-            
-            <li class="blog-post-item">
-              <a href="https://arxiv.org/abs/2404.01867">
-
-                <figure class="blog-banner-box">
-                  <img src="./assets/images/ActiveExploration.png" alt="UI interactions of the week" loading="lazy">
-                </figure>
-
-                <div class="blog-content">
-
-                  <div class="blog-meta">
-                    <p class="blog-category">ArXiV</p>
-                    <span class="dot"></span>
-
-                    <time datetime="2022-02-23">Master Thesis</time>
-
-                  </div>
-
-                  <h3 class="h3 blog-item-title">Active Exploration in Bayesian Model-based Reinforcement Learning for Robot Manipulation</h3>
-
-                  <p class="blog-text">
-                    Carlos Plou, Ana C Murillo, and Ruben Martinez-Cantin.
-                  </p>
-
-                </div>
-
-              </a>
-            </li>
-
-          </ul>
-
-        </section>
-
-      </article>
-
-
-
-
+        </div>
+      </section>
 
       <!--
-        - #BLOG
-
-
-      <article class="blog" data-page="publications">
-
-        <header>
-          <h2 class="h2 article-title">Publications</h2>
-        </header>
-
-        <section class="blog-posts">
-
-          <ul class="blog-posts-list">
-
-            <li class="blog-post-item">
-              <a href="https://arxiv.org/abs/2404.01801">
-
-                <figure class="blog-banner-box">
-                  <img src="./assets/images/eventsleep.jpg" alt="Design conferences in 2022" loading="lazy">
-                </figure>
-
-                <div class="blog-content">
-
-                  <div class="blog-meta">
-                    <p class="blog-category">ECCV 2024</p>
-
-                    <span class="dot"></span>
-
-                    <time datetime="2022-02-23">NeVI Workshop (Oral)</time>
-
-                  </div>
-
-                  <h3 class="h3 blog-item-title">EventSleep: Sleep Activity Recognition with Event Cameras</h3>
-
-                  <p class="blog-text">
-                    Carlos Plou, Nerea Gallego, Alberto Sabater, Eduardo Montijano, Pablo Urcola, Luis Montesano, Ruben Martinez-Cantin, and Ana C Murillo.
-                  </p>
-
-                </div>
-
-              </a>
-            </li>
-
-            <li class="blog-post-item">
-              <a href="#">
-
-                <figure class="blog-banner-box">
-                  <img src="./assets/images/genswarms.jpg" alt="Best fonts every designer" loading="lazy">
-                </figure>
-
-                <div class="blog-content">
-
-                  <div class="blog-meta">
-                    <p class="blog-category">ECCV 2024</p>
-
-                    <span class="dot"></span>
-
-                    <time datetime="2022-02-23">MAAS Workshop (Oral)</time>
-
-                  </div>
-
-                  <h3 class="h3 blog-item-title">Gen-Swarms: Adapting Deep Generative Models to Swarms of Drones</h3>
-
-                  <p class="blog-text">
-                    Carlos Plou*, Pablo Pueyo*, Ruben Martinez-Cantin, Mac Schwager, Ana C. Murillo, and Eduardo Montijano.
-                  </p>
-
-                </div>
-
-              </a>
-            </li>
-
-
-            <li class="blog-post-item">
-              <a href="https://arxiv.org/abs/2406.09575">
-
-                <figure class="blog-banner-box">
-                  <img src="./assets/images/StepGrounding.png" alt="Design digest #80" loading="lazy">
-                </figure>
-
-                <div class="blog-content">
-
-                  <div class="blog-meta">
-                    <p class="blog-category">CVPR 2024</p>
-
-                    <span class="dot"></span>
-
-                    <time datetime="2022-02-23">EgoVis Workshop (Poster)</time>
-                  </div>
-
-                  <h3 class="h3 blog-item-title">CARLOR@ Ego4D Step Grounding Challenge 🏆: Bayesian temporal-order priors for test time refinement</h3>
-
-                  <p class="blog-text">
-                    Carlos Plou*, Lorenzo Mur-Labadia*, Ruben Martinez-Cantin, and Ana C Murillo.
-                  </p>
-
-                </div>
-
-              </a>
-            </li>
-
-            <li class="blog-post-item">
-              <a href="https://arxiv.org/abs/2404.01867">
-
-                <figure class="blog-banner-box">
-                  <img src="./assets/images/ActiveExploration.png" alt="UI interactions of the week" loading="lazy">
-                </figure>
-
-                <div class="blog-content">
-
-                  <div class="blog-meta">
-                    <p class="blog-category">ArXiV</p>
-
-                  </div>
-
-                  <h3 class="h3 blog-item-title">Active Exploration in Bayesian Model-based Reinforcement Learning for Robot Manipulation</h3>
-
-                  <p class="blog-text">
-                    Carlos Plou, Ana C Murillo, and Ruben Martinez-Cantin.
-                  </p>
-
-                </div>
-
-              </a>
-            </li>
-
-
-          </ul>
-
-        </section>
-
-      </article>
+        PUBLICATIONS
+        GIF/Video Swap Guide:
+        To replace any static teaser with an animated GIF later:
+          1. Save your GIF in ./assets/images/gifs/<name>.gif (or .mp4).
+          2. Replace both `data-lightbox` and `<img src="...">` with the GIF path.
+          3. Optionally add class `media-cover` to `.pub-thumb-btn` for edge-to-edge full-bleed GIFs/videos.
       -->
-
-     <!--
-            - #TEACHING
-            -->
-
-      <article class="blog" data-page="teaching">
-
-          <header>
-             <h2 class="h2 article-title">Teaching</h2>
-          </header>
-
-          <h4 class="h4 service-title">Computer Science B.Sc.</h4>
-          <ul class="service-list">
-            <li class="service-item">
-
-              <div class="service-icon-box">
-                <img src="./assets/images/AI.png
-                " alt="design icon" width="70">
-              </div>
-
-              <div class="service-content-box">
-                <h4 class="h4 service-item-title">Artificial Intelligence</h4>
-
-                <p class="service-item-text">
-                  29 hours of practice.
-                </p>
-              </div>
-              
-              <li class="service-item">
-
-              <div class="service-icon-box">
-                <img src="./assets/images/ML.png
-                " alt="design icon" width="70">
-              </div>
-
-              <div class="service-content-box">
-                <h4 class="h4 service-item-title">Machine Learning</h4>
-
-                <p class="service-item-text">
-                  18 hours of practice.
-                </p>
-              </div>
-          </ul>
-
-         <h4 class="h4 service-title">Robotics, Graphics and Computer Vision M.Sc.</h4>
-          <ul class="service-list">
-            <li class="service-item">
-
-              <div class="service-icon-box">
-                <img src="./assets/images/ML.png
-                " alt="design icon" width="70">
-              </div>
-
-              <div class="service-content-box">
-                <h4 class="h4 service-item-title">Machine Learning</h4>
-
-                <p class="service-item-text">
-                  75 hours of practice.
-                </p>
-              </div>
-
-
-             <li class="service-item">
-
-             <div class="service-icon-box">
-                <img src="./assets/images/DL.png
-                " alt="design icon" width="70">
-              </div>
-            <div class="service-content-box">
-                <h4 class="h4 service-item-title">Applications of Deep Learning</h4>
-
-                <p class="service-item-text">
-                  18 hours of practice.
-                </p>
-              </div>
-
-          </ul>
-      </article>
-
-
-
-      <!--
-        - #CONTACT
-      -->
-
-      <article class="contact" data-page="contact">
-
-        <header>
-          <h2 class="h2 article-title">Contact</h2>
-        </header>
-
-        <section class="mapbox" data-mapbox>
-          <figure>
-            <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2979.6394071792197!2d-0.8873405000000001!3d41.68513050000001!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd59135d9d8942b3%3A0xa2fd5e66dd0a6120!2sInstituto%20de%20Investigaci%C3%B3n%20en%20Ingenier%C3%ADa%20de%20Arag%C3%B3n%20(I3A)!5e0!3m2!1ses!2ses!4v1724773210415!5m2!1ses!2ses"
-              width="400" height="300" loading="lazy"></iframe>
-          </figure>
-        </section>
-
-        <section class="contact-form">
-
-          <h3 class="h3 form-title">Contact Form</h3>
-
-        <form action="send_email.php" method="POST" class="form" data-form>
-          <div class="input-wrapper">
-            <input type="text" name="fullname" class="form-input" placeholder="Full name" required data-form-input>
-            <input type="email" name="email" class="form-input" placeholder="Email address" required data-form-input>
+      <section id="publications" class="section" data-section>
+        <div class="section-header pub-header">
+          <div>
+            <h2 class="section-title">Publications</h2>
+            <p class="section-note">Click any figure to zoom &middot; <code>*</code> indicates equal contribution</p>
           </div>
-          <textarea name="message" class="form-input" placeholder="Your Message" required data-form-input></textarea>
-          <button class="form-btn" type="submit" data-form-btn>
-            <ion-icon name="paper-plane"></ion-icon>
-            <span>Send Message</span>
-          </button>
-        </form>
+          <div class="pub-filters" role="tablist" aria-label="Filter publications">
+            <button type="button" class="filter-pill active" data-filter="all" role="tab" aria-selected="true">All <span class="filter-count"></span></button>
+            <button type="button" class="filter-pill" data-filter="first-author" role="tab" aria-selected="false">First-Authored <span class="filter-count"></span></button>
+            <button type="button" class="filter-pill" data-filter="journal" role="tab" aria-selected="false">Journals <span class="filter-count"></span></button>
+            <button type="button" class="filter-pill" data-filter="conference" role="tab" aria-selected="false">Conferences <span class="filter-count"></span></button>
+            <button type="button" class="filter-pill" data-filter="multimodal" role="tab" aria-selected="false">Multimodal &amp; Video <span class="filter-count"></span></button>
+            <button type="button" class="filter-pill" data-filter="robotics" role="tab" aria-selected="false">Robotics &amp; Generative <span class="filter-count"></span></button>
+            <button type="button" class="filter-pill" data-filter="vision" role="tab" aria-selected="false">Event &amp; Medical Vision <span class="filter-count"></span></button>
+          </div>
+        </div>
 
-        </section>
+        <ol class="pub-list">
 
-      </article>
+          <!-- 1. FALCONEye -->
+          <li class="pub-item" data-tags="first-author conference multimodal">
+            <div class="pub-thumb-col">
+              <button type="button" class="pub-thumb-btn" data-media-slot="falconeye" data-lightbox="./assets/images/opt/falcon_method.webp" data-caption="FALCONEye — Hierarchical VLM + LLM agent architecture for hour-long video answer search." aria-label="Zoom FALCONEye figure">
+                <img src="./assets/images/opt/falcon_method.webp" alt="FALCONEye architecture diagram" loading="lazy">
+                <span class="zoom-badge" aria-hidden="true">Zoom</span>
+              </button>
+            </div>
+            <div class="pub-body">
+              <h3 class="pub-title">
+                <a href="https://cplou99.github.io/FALCONEye/" target="_blank" rel="noopener noreferrer">
+                  FALCONEye: Finding Answers and Localizing Content in ONE-hour-long videos with multi-modal LLMs
+                </a>
+              </h3>
+              <p class="pub-authors">
+                <span class="author-self">Carlos Plou</span>, Cesar Borja, Ruben Martinez-Cantin, and Ana C. Murillo
+              </p>
+              <p class="pub-venue">
+                <span class="venue-name">WACV 2026</span>
+                <span class="venue-sep">&middot;</span>
+                <span class="venue-track">Algorithms Track</span>
+              </p>
+              <p class="pub-tldr">
+                <span class="tldr-chip">TLDR</span>
+                A training-free, model-agnostic multimodal agent coupling a compact VLM with an LLM to iteratively zoom into hour-long videos, returning both open-ended answers and exact temporal windows guided by calibrated confidence scores.
+              </p>
+              <div class="pub-actions">
+                <a href="https://cplou99.github.io/FALCONEye/" target="_blank" rel="noopener noreferrer" class="action-pill pill-web">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                  Website
+                </a>
+                <a href="https://arxiv.org/abs/2503.19850" target="_blank" rel="noopener noreferrer" class="action-pill pill-arxiv">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                  arXiv
+                </a>
+                <a href="https://github.com/cplou99/FALCONEye" target="_blank" rel="noopener noreferrer" class="action-pill pill-code">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                  Code
+                </a>
+                <button type="button" class="action-pill pill-drawer" data-drawer-trigger="abs-falcon" aria-expanded="false">Abs</button>
+                <button type="button" class="action-pill pill-drawer" data-drawer-trigger="bib-falcon" aria-expanded="false">BibTeX</button>
+              </div>
+              <div class="pub-drawer" id="abs-falcon" hidden>
+                <p>
+                  Standard video question-answering models struggle with open-ended, single-detail queries hidden inside hour-long videos due to context-window limits and high computational cost. We introduce the Video Answer Search (VAS) task&mdash;requiring both an open-ended answer and its exact verifying temporal window&mdash;alongside FALCON-Bench (videos averaging ~79 minutes). FALCONEye orchestrates a lightweight VLM and an LLM agent via hierarchical coarse-to-fine exploration driven by calibrated confidence scores, achieving state-of-the-art results among open-source 7B-scale models while dramatically cutting inference cost.
+                </p>
+              </div>
+              <div class="pub-drawer pub-bibtex" id="bib-falcon" hidden>
+                <button type="button" class="copy-bib-btn" data-copy-bib>Copy</button>
+<pre><code>@inproceedings{plou2026falconeye,
+  title     = {FALCONEye: Finding Answers and Localizing Content in ONE-hour-long videos with multi-modal LLMs},
+  author    = {Plou, Carlos and Borja, Cesar and Martinez-Cantin, Ruben and Murillo, Ana C.},
+  booktitle = {IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)},
+  year      = {2026}
+}</code></pre>
+              </div>
+            </div>
+          </li>
 
+          <!-- 2. SSeg -->
+          <li class="pub-item" data-tags="conference multimodal">
+            <div class="pub-thumb-col">
+              <button type="button" class="pub-thumb-btn" data-media-slot="sseg" data-lightbox="./assets/images/opt/sseg.webp" data-caption="SSeg — Active sparse point-label sampling and hybrid SAM2 + superpixel mask propagation." aria-label="Zoom SSeg figure">
+                <img src="./assets/images/opt/sseg.webp" alt="SSeg qualitative semantic segmentation comparison" loading="lazy">
+                <span class="zoom-badge" aria-hidden="true">Zoom</span>
+              </button>
+            </div>
+            <div class="pub-body">
+              <h3 class="pub-title">
+                <a href="https://openaccess.thecvf.com/content/WACV2026W/CV4EO/html/Borja_SSeg_Active_Sparse_Point-Label_Augmentation_for_Semantic_Segmentation_WACVW_2026_paper.html" target="_blank" rel="noopener noreferrer">
+                  SSeg: Active Sparse Point-Label Augmentation for Semantic Segmentation
+                </a>
+              </h3>
+              <p class="pub-authors">
+                Cesar Borja, <span class="author-self">Carlos Plou</span>, Ruben Martinez-Cantin, and Ana C. Murillo
+              </p>
+              <p class="pub-venue">
+                <span class="venue-name">WACV 2026</span>
+                <span class="venue-sep">&middot;</span>
+                <span class="venue-track">Workshop on Computer Vision for Earth Observation (CV4EO)</span>
+              </p>
+              <p class="pub-tldr">
+                <span class="tldr-chip">TLDR</span>
+                An active sparse point-labeling pipeline combining SAM2 and superpixels to propagate just 25 point labels into dense segmentation masks, reaching ~90% of fully supervised performance at minimal annotation cost.
+              </p>
+              <div class="pub-actions">
+                <a href="https://openaccess.thecvf.com/content/WACV2026W/CV4EO/html/Borja_SSeg_Active_Sparse_Point-Label_Augmentation_for_Semantic_Segmentation_WACVW_2026_paper.html" target="_blank" rel="noopener noreferrer" class="action-pill pill-web">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                  CVF Paper
+                </a>
+                <a href="https://arxiv.org/abs/2510.10163" target="_blank" rel="noopener noreferrer" class="action-pill pill-arxiv">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                  arXiv
+                </a>
+                <button type="button" class="action-pill pill-drawer" data-drawer-trigger="abs-sseg" aria-expanded="false">Abs</button>
+                <button type="button" class="action-pill pill-drawer" data-drawer-trigger="bib-sseg" aria-expanded="false">BibTeX</button>
+              </div>
+              <div class="pub-drawer" id="abs-sseg" hidden>
+                <p>
+                  Creating dense pixel-level annotations for semantic segmentation is prohibitively costly in complex aerial and underwater ecological imagery. SSeg introduces an active point-sampling strategy paired with a hybrid label-propagation framework that fuses SAM2 boundaries with superpixel coverage. With only sparse point labels, SSeg generates high-quality pseudo-ground-truth masks achieving ~90% of fully supervised performance while cutting manual pixel-annotation effort by over 99.9%.
+                </p>
+              </div>
+              <div class="pub-drawer pub-bibtex" id="bib-sseg" hidden>
+                <button type="button" class="copy-bib-btn" data-copy-bib>Copy</button>
+<pre><code>@inproceedings{borja2026sseg,
+  title     = {SSeg: Active Sparse Point-Label Augmentation for Semantic Segmentation},
+  author    = {Borja, Cesar and Plou, Carlos and Martinez-Cantin, Ruben and Murillo, Ana C.},
+  booktitle = {IEEE/CVF Winter Conference on Applications of Computer Vision (WACV) Workshops (CV4EO)},
+  pages     = {1424--1434},
+  year      = {2026}
+}</code></pre>
+              </div>
+            </div>
+          </li>
+
+          <!-- 3. EventSleep2 -->
+          <li class="pub-item" data-tags="first-author journal vision">
+            <div class="pub-thumb-col">
+              <button type="button" class="pub-thumb-btn" data-media-slot="eventsleep2" data-lightbox="./assets/images/opt/eventsleep2.webp" data-caption="EventSleep2 — Full-night home event-camera dataset and dual-head Bayesian sleep activity recognition." aria-label="Zoom EventSleep2 figure">
+                <img src="./assets/images/opt/eventsleep2.webp" alt="EventSleep2 dataset and dual-head Bayesian pipeline" loading="lazy">
+                <span class="zoom-badge" aria-hidden="true">Zoom</span>
+              </button>
+            </div>
+            <div class="pub-body">
+              <h3 class="pub-title">
+                <a href="https://doi.org/10.1016/j.cviu.2025.104619" target="_blank" rel="noopener noreferrer">
+                  EventSleep2: Sleep activity recognition on complete night sleep recordings with an event camera
+                </a>
+              </h3>
+              <p class="pub-authors">
+                Nerea Gallego*, <span class="author-self">Carlos Plou*</span>, Miguel Marcos, Pablo Urcola, Luis Montesano, Eduardo Montijano, Ruben Martinez-Cantin, and Ana C. Murillo
+              </p>
+              <p class="pub-venue">
+                <span class="venue-name">CVIU 2026</span>
+                <span class="venue-sep">&middot;</span>
+                <span class="venue-track">Computer Vision and Image Understanding (Vol. 264)</span>
+              </p>
+              <p class="pub-tldr">
+                <span class="tldr-chip">TLDR</span>
+                Scales event-camera sleep monitoring to complete multi-hour overnight recordings in complete darkness, using dual-head Bayesian deep learning to recognize both static postures and motion events with calibrated uncertainty.
+              </p>
+              <div class="pub-actions">
+                <a href="https://sites.google.com/unizar.es/eventsleep/home" target="_blank" rel="noopener noreferrer" class="action-pill pill-web">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                  Website
+                </a>
+                <a href="https://doi.org/10.1016/j.cviu.2025.104619" target="_blank" rel="noopener noreferrer" class="action-pill pill-arxiv">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                  Paper
+                </a>
+                <button type="button" class="action-pill pill-drawer" data-drawer-trigger="abs-eventsleep2" aria-expanded="false">Abs</button>
+                <button type="button" class="action-pill pill-drawer" data-drawer-trigger="bib-eventsleep2" aria-expanded="false">BibTeX</button>
+              </div>
+              <div class="pub-drawer" id="abs-eventsleep2" hidden>
+                <p>
+                  Extending EventSleep to realistic clinical home environments, EventSleep2 tackles complete overnight (~7-hour) sleep recordings captured in total darkness with an event camera. We propose a dual-head Bayesian architecture that separates static posture recognition from transient limb and body motion detection while reporting calibrated uncertainty estimates for reliable sleep-disorder assessment.
+                </p>
+              </div>
+              <div class="pub-drawer pub-bibtex" id="bib-eventsleep2" hidden>
+                <button type="button" class="copy-bib-btn" data-copy-bib>Copy</button>
+<pre><code>@article{gallego2026eventsleep2,
+  title   = {EventSleep2: Sleep activity recognition on complete night sleep recordings with an event camera},
+  author  = {Gallego, Nerea and Plou, Carlos and Marcos, Miguel and Urcola, Pablo and Montesano, Luis and Montijano, Eduardo and Martinez-Cantin, Ruben and Murillo, Ana C.},
+  journal = {Computer Vision and Image Understanding},
+  volume  = {264},
+  pages   = {104619},
+  year    = {2026},
+  doi     = {10.1016/j.cviu.2025.104619}
+}</code></pre>
+              </div>
+            </div>
+          </li>
+
+          <!-- 4. Temporal Video Segmentation (CVIU) -->
+          <li class="pub-item" data-tags="first-author journal multimodal robotics">
+            <div class="pub-thumb-col">
+              <button type="button" class="pub-thumb-btn" data-media-slot="bayesian-vslnet" data-lightbox="./assets/images/opt/bayesian_vslnet.webp" data-caption="Temporal Video Segmentation with Natural Language for Robot Learning — Grounding procedural steps in long robotic demonstrations." aria-label="Zoom Bayesian-VSLNet robot figure">
+                <img src="./assets/images/opt/bayesian_vslnet.webp" alt="Temporal video segmentation for robot learning" loading="lazy">
+                <span class="zoom-badge" aria-hidden="true">Zoom</span>
+              </button>
+            </div>
+            <div class="pub-body">
+              <h3 class="pub-title">
+                <a href="https://cplou99.github.io/BayesianVSLNet/" target="_blank" rel="noopener noreferrer">
+                  Temporal Video Segmentation with Natural Language for Robot Learning using Text-Video Cross Attention and Bayesian Order-priors
+                </a>
+              </h3>
+              <p class="pub-authors">
+                <span class="author-self">Carlos Plou*</span>, Lorenzo Mur-Labadia*, Jose J. Guerrero, Ruben Martinez-Cantin, and Ana C. Murillo
+              </p>
+              <p class="pub-venue">
+                <span class="venue-name">CVIU 2026</span>
+                <span class="venue-sep">&middot;</span>
+                <span class="venue-track">Computer Vision and Image Understanding (Vol. 264)</span>
+              </p>
+              <p class="pub-tldr">
+                <span class="tldr-chip">TLDR</span>
+                Segments untrimmed human and robot-demonstration videos into natural-language procedural steps by combining text-video cross attention with Bayesian temporal-order priors at inference time.
+              </p>
+              <div class="pub-actions">
+                <a href="https://cplou99.github.io/BayesianVSLNet/" target="_blank" rel="noopener noreferrer" class="action-pill pill-web">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                  Website
+                </a>
+                <a href="https://doi.org/10.1016/j.cviu.2025.104622" target="_blank" rel="noopener noreferrer" class="action-pill pill-arxiv">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                  Paper
+                </a>
+                <a href="https://github.com/cplou99/BayesianVSLNet" target="_blank" rel="noopener noreferrer" class="action-pill pill-code">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                  Code
+                </a>
+                <button type="button" class="action-pill pill-drawer" data-drawer-trigger="abs-bvslnet" aria-expanded="false">Abs</button>
+                <button type="button" class="action-pill pill-drawer" data-drawer-trigger="bib-bvslnet" aria-expanded="false">BibTeX</button>
+              </div>
+              <div class="pub-drawer" id="abs-bvslnet" hidden>
+                <p>
+                  Extracting structured sub-tasks from long, untrimmed demonstrations is essential for scalable robot learning. We integrate text-video cross-attention with Bayesian temporal-order priors that incorporate sequential task structure during test-time inference, mitigating ambiguity from repetitive motions and improving temporal grounding across egocentric human videos and multi-step robotic demonstrations.
+                </p>
+              </div>
+              <div class="pub-drawer pub-bibtex" id="bib-bvslnet" hidden>
+                <button type="button" class="copy-bib-btn" data-copy-bib>Copy</button>
+<pre><code>@article{plou2026bayesianvslnet,
+  title   = {Temporal Video Segmentation with Natural Language using Text--Video Cross Attention and Bayesian Order-priors},
+  author  = {Plou, Carlos and Mur-Labadia, Lorenzo and Guerrero, Jose J. and Martinez-Cantin, Ruben and Murillo, Ana C.},
+  journal = {Computer Vision and Image Understanding},
+  volume  = {264},
+  pages   = {104622},
+  year    = {2026},
+  doi     = {10.1016/j.cviu.2025.104622}
+}</code></pre>
+              </div>
+            </div>
+          </li>
+
+          <!-- 5. EventSleep -->
+          <li class="pub-item" data-tags="first-author conference vision">
+            <div class="pub-thumb-col">
+              <button type="button" class="pub-thumb-btn" data-media-slot="eventsleep" data-lightbox="./assets/images/opt/eventsleep.webp" data-caption="EventSleep — Synchronized event/IR dataset and Laplace-ensemble Bayesian pipeline for dark sleep monitoring." aria-label="Zoom EventSleep figure">
+                <img src="./assets/images/opt/eventsleep.webp" alt="EventSleep dataset and Bayesian pipeline diagram" loading="lazy">
+                <span class="zoom-badge" aria-hidden="true">Zoom</span>
+              </button>
+            </div>
+            <div class="pub-body">
+              <h3 class="pub-title">
+                <a href="https://sites.google.com/unizar.es/eventsleep/home" target="_blank" rel="noopener noreferrer">
+                  EventSleep: Sleep Activity Recognition with Event Cameras
+                </a>
+              </h3>
+              <p class="pub-authors">
+                <span class="author-self">Carlos Plou</span>, Nerea Gallego, Alberto Sabater, Eduardo Montijano, Pablo Urcola, Luis Montesano, Ruben Martinez-Cantin, and Ana C. Murillo
+              </p>
+              <p class="pub-venue">
+                <span class="venue-name">ECCV 2024</span>
+                <span class="venue-sep">&middot;</span>
+                <span class="venue-track">NeVI Workshop</span>
+                <span class="venue-badge">Oral</span>
+              </p>
+              <p class="pub-tldr">
+                <span class="tldr-chip">TLDR</span>
+                Introduces the synchronized event-and-IR EventSleep dataset and combines event-stream representations with Bayesian Laplace ensembles for calibrated sleep-activity recognition in total darkness.
+              </p>
+              <div class="pub-actions">
+                <a href="https://sites.google.com/unizar.es/eventsleep/home" target="_blank" rel="noopener noreferrer" class="action-pill pill-web">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                  Website
+                </a>
+                <a href="https://arxiv.org/abs/2404.01801" target="_blank" rel="noopener noreferrer" class="action-pill pill-arxiv">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                  arXiv
+                </a>
+                <button type="button" class="action-pill pill-drawer" data-drawer-trigger="abs-eventsleep" aria-expanded="false">Abs</button>
+                <button type="button" class="action-pill pill-drawer" data-drawer-trigger="bib-eventsleep" aria-expanded="false">BibTeX</button>
+              </div>
+              <div class="pub-drawer" id="abs-eventsleep" hidden>
+                <p>
+                  Event cameras capture per-pixel brightness changes with high dynamic range and temporal resolution, making them ideal for non-invasive sleep monitoring in pitch-dark rooms. We introduce EventSleep, a dataset of synchronized event-camera and infrared recordings across 14 subjects and 10 clinically inspired sleep activities, and develop a Bayesian deep recognition pipeline powered by Laplace ensembles for uncertainty-aware classification.
+                </p>
+              </div>
+              <div class="pub-drawer pub-bibtex" id="bib-eventsleep" hidden>
+                <button type="button" class="copy-bib-btn" data-copy-bib>Copy</button>
+<pre><code>@inproceedings{plou2024eventsleep,
+  title     = {EventSleep: Sleep Activity Recognition with Event Cameras},
+  author    = {Plou, Carlos and Gallego, Nerea and Sabater, Alberto and Montijano, Eduardo and Urcola, Pablo and Montesano, Luis and Martinez-Cantin, Ruben and Murillo, Ana C.},
+  booktitle = {European Conference on Computer Vision (ECCV) Workshops (NeVI)},
+  year      = {2024}
+}</code></pre>
+              </div>
+            </div>
+          </li>
+
+          <!-- 6. Gen-Swarms -->
+          <li class="pub-item" data-tags="first-author conference robotics">
+            <div class="pub-thumb-col">
+              <button type="button" class="pub-thumb-btn" data-media-slot="genswarms" data-lightbox="./assets/images/opt/genswarms.webp" data-caption="Gen-Swarms — Smooth, collision-free drone swarm trajectories via Conditional Flow Matching + reactive navigation vs. standard diffusion." aria-label="Zoom Gen-Swarms figure">
+                <img src="./assets/images/opt/genswarms.webp" alt="Gen-Swarms drone swarm trajectory generation comparison" loading="lazy">
+                <span class="zoom-badge" aria-hidden="true">Zoom</span>
+              </button>
+            </div>
+            <div class="pub-body">
+              <h3 class="pub-title">
+                <a href="https://cplou99.github.io/Gen-Swarms/" target="_blank" rel="noopener noreferrer">
+                  Gen-Swarms: Adapting Deep Generative Models to Swarms of Drones
+                </a>
+              </h3>
+              <p class="pub-authors">
+                <span class="author-self">Carlos Plou*</span>, Pablo Pueyo*, Ruben Martinez-Cantin, Mac Schwager, Ana C. Murillo, and Eduardo Montijano
+              </p>
+              <p class="pub-venue">
+                <span class="venue-name">ECCV 2024</span>
+                <span class="venue-sep">&middot;</span>
+                <span class="venue-track">MAAS Workshop</span>
+                <span class="venue-badge">Oral</span>
+              </p>
+              <p class="pub-tldr">
+                <span class="tldr-chip">TLDR</span>
+                Adapts text-conditioned 3D Conditional Flow Matching with reactive collision avoidance (ORCA) inside the sampling loop to synthesize smooth, collision-free drone light-show trajectories.
+              </p>
+              <div class="pub-actions">
+                <a href="https://cplou99.github.io/Gen-Swarms/" target="_blank" rel="noopener noreferrer" class="action-pill pill-web">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                  Website
+                </a>
+                <a href="https://arxiv.org/abs/2408.15899" target="_blank" rel="noopener noreferrer" class="action-pill pill-arxiv">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                  arXiv
+                </a>
+                <a href="https://github.com/cplou99/Gen-Swarms" target="_blank" rel="noopener noreferrer" class="action-pill pill-code">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                  Code
+                </a>
+                <button type="button" class="action-pill pill-drawer" data-drawer-trigger="abs-genswarms" aria-expanded="false">Abs</button>
+                <button type="button" class="action-pill pill-drawer" data-drawer-trigger="bib-genswarms" aria-expanded="false">BibTeX</button>
+              </div>
+              <div class="pub-drawer" id="abs-genswarms" hidden>
+                <p>
+                  Designing large-scale drone light-show choreographies typically requires painstaking manual engineering, whereas off-the-shelf 3D point-cloud diffusion produces erratic paths with frequent collisions. Gen-Swarms adapts Conditional Flow Matching for text-conditioned 3D point-cloud generation and embeds reactive collision avoidance (ORCA) directly into the generation process, producing smooth, physically feasible, collision-free trajectories for swarms of drones.
+                </p>
+              </div>
+              <div class="pub-drawer pub-bibtex" id="bib-genswarms" hidden>
+                <button type="button" class="copy-bib-btn" data-copy-bib>Copy</button>
+<pre><code>@inproceedings{plou2024genswarms,
+  title     = {Gen-Swarms: Adapting Deep Generative Models to Swarms of Drones},
+  author    = {Plou, Carlos and Pueyo, Pablo and Martinez-Cantin, Ruben and Schwager, Mac and Murillo, Ana C. and Montijano, Eduardo},
+  booktitle = {European Conference on Computer Vision (ECCV) Workshops (MAAS)},
+  year      = {2024}
+}</code></pre>
+              </div>
+            </div>
+          </li>
+
+          <!-- 7. CARLOR @ Ego4D -->
+          <li class="pub-item" data-tags="first-author conference multimodal">
+            <div class="pub-thumb-col">
+              <button type="button" class="pub-thumb-btn" data-media-slot="carlor" data-lightbox="./assets/images/opt/carlor.webp" data-caption="Bayesian-VSLNet — Incorporating Bayesian temporal-order priors at inference for egocentric step grounding." aria-label="Zoom CARLOR Ego4D figure">
+                <img src="./assets/images/opt/carlor.webp" alt="Bayesian VSLNet training vs inference with temporal-order priors" loading="lazy">
+                <span class="zoom-badge" aria-hidden="true">Zoom</span>
+              </button>
+            </div>
+            <div class="pub-body">
+              <h3 class="pub-title">
+                <a href="https://arxiv.org/abs/2406.09575" target="_blank" rel="noopener noreferrer">
+                  CARLOR @ Ego4D Step Grounding Challenge: Bayesian temporal-order priors for test-time refinement
+                </a>
+              </h3>
+              <p class="pub-authors">
+                <span class="author-self">Carlos Plou*</span>, Lorenzo Mur-Labadia*, Ruben Martinez-Cantin, and Ana C. Murillo
+              </p>
+              <p class="pub-venue">
+                <span class="venue-name">CVPR 2024</span>
+                <span class="venue-sep">&middot;</span>
+                <span class="venue-track">EgoVis Workshop</span>
+                <span class="venue-badge">Oral</span>
+                <span class="venue-award">🏆 1st Place &mdash; Ego4D Step Grounding Challenge</span>
+              </p>
+              <p class="pub-tldr">
+                <span class="tldr-chip">TLDR</span>
+                Our 1st-place solution to the CVPR 2024 Ego4D Goal-Step Grounding Challenge, fusing multi-modal egocentric video encoders with a Bayesian temporal-order test-time refinement step.
+              </p>
+              <div class="pub-actions">
+                <a href="https://arxiv.org/abs/2406.09575" target="_blank" rel="noopener noreferrer" class="action-pill pill-arxiv">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                  arXiv
+                </a>
+                <a href="https://github.com/cplou99/BayesianVSLNet" target="_blank" rel="noopener noreferrer" class="action-pill pill-code">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                  Code
+                </a>
+                <button type="button" class="action-pill pill-drawer" data-drawer-trigger="abs-carlor" aria-expanded="false">Abs</button>
+                <button type="button" class="action-pill pill-drawer" data-drawer-trigger="bib-carlor" aria-expanded="false">BibTeX</button>
+              </div>
+              <div class="pub-drawer" id="abs-carlor" hidden>
+                <p>
+                  Step Grounding asks models to localize exact temporal boundaries for natural-language procedural steps inside untrimmed egocentric videos. Our winning challenge entry introduces Bayesian-VSLNet, combining features from Omnivore-L, EgoVideo, and EgoVLP-v2 with a test-time Bayesian refinement step that enforces coherent sequential progression across repetitive, noisy real-world actions.
+                </p>
+              </div>
+              <div class="pub-drawer pub-bibtex" id="bib-carlor" hidden>
+                <button type="button" class="copy-bib-btn" data-copy-bib>Copy</button>
+<pre><code>@inproceedings{plou2024carlor,
+  title     = {CARLOR @ Ego4D Step Grounding Challenge: Bayesian temporal-order priors for test time refinement},
+  author    = {Plou, Carlos and Mur-Labadia, Lorenzo and Martinez-Cantin, Ruben and Murillo, Ana C.},
+  booktitle = {IEEE/CVF CVPR Workshops (EgoVis)},
+  year      = {2024}
+}</code></pre>
+              </div>
+            </div>
+          </li>
+
+          <!-- 8. Vision-Based Feedback (ROBOT 2024) -->
+          <li class="pub-item" data-tags="conference vision">
+            <div class="pub-thumb-col">
+              <button type="button" class="pub-thumb-btn" data-media-slot="sensor-placement" data-lightbox="./assets/images/opt/sensor_placement.webp" data-caption="Vision-Based Feedback on Correct Sensor Placement — Real-time webcam guidance for EEG neuroheadband positioning." aria-label="Zoom Sensor Placement figure">
+                <img src="./assets/images/opt/sensor_placement.webp" alt="Real-time computer vision feedback for EEG headband placement" loading="lazy">
+                <span class="zoom-badge" aria-hidden="true">Zoom</span>
+              </button>
+            </div>
+            <div class="pub-body">
+              <h3 class="pub-title">
+                Vision-Based Feedback on Correct Sensor Placement in Medical Studies
+              </h3>
+              <p class="pub-authors">
+                Nerea Gallego, <span class="author-self">Carlos Plou</span>, Luis Montesano, Ana C. Murillo, and Eduardo Montijano
+              </p>
+              <p class="pub-venue">
+                <span class="venue-name">ROBOT 2024</span>
+                <span class="venue-sep">&middot;</span>
+                <span class="venue-track">Iberian Robotics Conference</span>
+                <span class="venue-badge">Oral</span>
+              </p>
+              <p class="pub-tldr">
+                <span class="tldr-chip">TLDR</span>
+                A real-time computer vision system that evaluates wearable EEG headband alignment from a standard webcam and gives users immediate visual feedback for self-administered medical studies.
+              </p>
+              <div class="pub-actions">
+                <button type="button" class="action-pill pill-drawer" data-drawer-trigger="abs-robot24" aria-expanded="false">Abs</button>
+                <button type="button" class="action-pill pill-drawer" data-drawer-trigger="bib-robot24" aria-expanded="false">BibTeX</button>
+              </div>
+              <div class="pub-drawer" id="abs-robot24" hidden>
+                <p>
+                  At-home neurological and sleep studies depend on patients positioning wearable EEG headbands accurately without clinical supervision. We develop a lightweight, real-time vision pipeline that segments the sensor headband relative to facial landmarks and delivers intuitive visual feedback to verify correct placement prior to recording.
+                </p>
+              </div>
+              <div class="pub-drawer pub-bibtex" id="bib-robot24" hidden>
+                <button type="button" class="copy-bib-btn" data-copy-bib>Copy</button>
+<pre><code>@inproceedings{gallego2024sensor,
+  title     = {Vision-Based Feedback on Correct Sensor Placement in Medical Studies},
+  author    = {Gallego, Nerea and Plou, Carlos and Montesano, Luis and Murillo, Ana C. and Montijano, Eduardo},
+  booktitle = {Iberian Robotics Conference (ROBOT)},
+  year      = {2024}
+}</code></pre>
+              </div>
+            </div>
+          </li>
+
+          <!-- 9. Active Exploration in Bayesian MBRL (ROBOT 2026) -->
+          <li class="pub-item" data-tags="first-author conference robotics">
+            <div class="pub-thumb-col">
+              <button type="button" class="pub-thumb-btn" data-media-slot="active-exploration" data-lightbox="./assets/images/opt/active_exploration.webp" data-caption="Active Exploration in Bayesian MBRL — Information-gain exploration for sample-efficient robot manipulation." aria-label="Zoom Active Exploration figure">
+                <img src="./assets/images/opt/active_exploration.webp" alt="Active Exploration in Bayesian Model-based RL for robot manipulation" loading="lazy">
+                <span class="zoom-badge" aria-hidden="true">Zoom</span>
+              </button>
+            </div>
+            <div class="pub-body">
+              <h3 class="pub-title">
+                Active Exploration in Bayesian Model-based Reinforcement Learning for Robot Manipulation
+              </h3>
+              <p class="pub-authors">
+                <span class="author-self">Carlos Plou</span>, Ana C. Murillo, and Ruben Martinez-Cantin
+              </p>
+              <p class="pub-venue">
+                <span class="venue-name">ROBOT 2026</span>
+                <span class="venue-sep">&middot;</span>
+                <span class="venue-track">Iberian Robotics Conference</span>
+              </p>
+              <p class="pub-tldr">
+                <span class="tldr-chip">TLDR</span>
+                Uses Bayesian Neural Networks to quantify epistemic uncertainty in learned robot dynamics, guiding active exploration by information gain to solve CoppeliaSim manipulation tasks with far fewer interactions.
+              </p>
+              <div class="pub-actions">
+                <button type="button" class="action-pill pill-drawer" data-drawer-trigger="abs-active" aria-expanded="false">Abs</button>
+                <button type="button" class="action-pill pill-drawer" data-drawer-trigger="bib-active" aria-expanded="false">BibTeX</button>
+              </div>
+              <div class="pub-drawer" id="abs-active" hidden>
+                <p>
+                  Sample efficiency is critical for robotic manipulation due to complex contact dynamics and costly physical execution. We employ Bayesian Neural Networks within model-based reinforcement learning both to calibrate transition models and to drive an intrinsic information-gain active exploration phase, solving manipulation tasks in CoppeliaSim with substantially fewer robot steps than standard exploration baselines.
+                </p>
+              </div>
+              <div class="pub-drawer pub-bibtex" id="bib-active" hidden>
+                <button type="button" class="copy-bib-btn" data-copy-bib>Copy</button>
+<pre><code>@inproceedings{plou2026active,
+  title     = {Active Exploration in Bayesian Model-based Reinforcement Learning for Robot Manipulation},
+  author    = {Plou, Carlos and Murillo, Ana C. and Martinez-Cantin, Ruben},
+  booktitle = {Iberian Robotics Conference (ROBOT)},
+  year      = {2026}
+}</code></pre>
+              </div>
+            </div>
+          </li>
+
+        </ol>
+      </section>
+
+      <!-- OPEN SOURCE SOFTWARE -->
+      <section id="software" class="section" data-section>
+        <div class="section-header">
+          <h2 class="section-title">Open Source</h2>
+        </div>
+
+        <div class="repo-grid">
+          <a href="https://github.com/cplou99/FALCONEye" target="_blank" rel="noopener noreferrer" class="repo-card">
+            <div class="repo-head">
+              <span class="repo-name">
+                <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"/></svg>
+                cplou99/FALCONEye
+              </span>
+              <span class="repo-tag">Multimodal Agent</span>
+            </div>
+            <p class="repo-desc">Training-free VLM + LLM agent and FALCON-Bench for hour-long video answer search &amp; localization (WACV 2026).</p>
+            <div class="repo-meta">
+              <span class="repo-lang"><i class="lang-dot lang-py"></i> Python</span>
+              <span class="repo-venue">WACV 2026</span>
+            </div>
+          </a>
+
+          <a href="https://github.com/cplou99/BayesianVSLNet" target="_blank" rel="noopener noreferrer" class="repo-card">
+            <div class="repo-head">
+              <span class="repo-name">
+                <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"/></svg>
+                cplou99/BayesianVSLNet
+              </span>
+              <span class="repo-tag">Video Grounding</span>
+            </div>
+            <p class="repo-desc">1st-place CVPR 2024 Ego4D Step Grounding &amp; CVIU 2026 implementation with Bayesian temporal-order priors.</p>
+            <div class="repo-meta">
+              <span class="repo-lang"><i class="lang-dot lang-py"></i> Python</span>
+              <span class="repo-venue">CVPR 2024 🏆 &middot; CVIU 2026</span>
+            </div>
+          </a>
+
+          <a href="https://github.com/cplou99/Gen-Swarms" target="_blank" rel="noopener noreferrer" class="repo-card">
+            <div class="repo-head">
+              <span class="repo-name">
+                <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"/></svg>
+                cplou99/Gen-Swarms
+              </span>
+              <span class="repo-tag">Generative Robotics</span>
+            </div>
+            <p class="repo-desc">Text-conditioned Conditional Flow Matching with reactive collision avoidance for drone swarm choreography.</p>
+            <div class="repo-meta">
+              <span class="repo-lang"><i class="lang-dot lang-py"></i> Python</span>
+              <span class="repo-venue">ECCV 2024 Oral</span>
+            </div>
+          </a>
+
+          <a href="https://github.com/cplou99" target="_blank" rel="noopener noreferrer" class="repo-card repo-card-more">
+            <div class="repo-head">
+              <span class="repo-name">More on GitHub &rarr;</span>
+              <span class="repo-tag">@cplou99</span>
+            </div>
+            <p class="repo-desc">Explore additional research codebases, benchmarks, and project pages on GitHub.</p>
+          </a>
+        </div>
+      </section>
+
+      <footer class="site-footer">
+        <p>&copy; 2026 Carlos Plou &middot; <a href="mailto:c.plou@unizar.es">c.plou@unizar.es</a></p>
+        <p class="footer-sub">Hosted on GitHub Pages &middot; Last updated Dec 2026</p>
+      </footer>
+
+    </main>
+  </div>
+
+  <!-- Lightbox Modal for inspecting full-resolution paper figures & animated GIFs/videos -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged publication figure" hidden>
+    <div class="lightbox-backdrop" data-lightbox-close></div>
+    <div class="lightbox-panel">
+      <button type="button" class="lightbox-close" data-lightbox-close aria-label="Close figure preview">&times;</button>
+      <img src="" alt="" id="lightbox-img">
+      <video id="lightbox-video" autoplay loop muted playsinline hidden></video>
+      <p class="lightbox-caption" id="lightbox-caption"></p>
     </div>
+  </div>
 
-  </main>
-
-
-
-
-
-
-  <!--
-    - custom js link
-  -->
-  <script src="./assets/js/script.js"></script>
-
-  <!--
-    - ionicon link
-  -->
-  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
-  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
-
+  <script src="./assets/js/script.js?v=4"></script>
 </body>
-
 </html>
